@@ -51,12 +51,25 @@
         "L",
         "XL"
       ],
-      "description": "",
-      "photos": [],
+      "description": "A clean black sweatshirt featuring a minimal one-side brush design. Simple, modern, and effortlessly stylish for everyday wear.",
+      "photos": [
+        {
+          "file": "a46fcc343841.jpg",
+          "color": ""
+        },
+        {
+          "file": "f4a8f934ca5f.jpg",
+          "color": ""
+        },
+        {
+          "file": "faf81592c97a.jpg",
+          "color": ""
+        }
+      ],
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-26T15:30:00.000Z",
-      "updatedAt": "2026-11-29T15:40:08.427Z"
+      "updatedAt": "2026-11-29T15:41:19.216Z"
     }
   ]
 }
