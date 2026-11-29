@@ -7,6 +7,38 @@
   ],
   "products": [
     {
+      "id": "d4e5c7a3",
+      "name": "",
+      "category": "Hoodie",
+      "price": 690,
+      "colors": [
+        "Green"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "description": "A clean green hoodie featuring a minimal one-side brush design. Simple, modern, and effortlessly stylish for everyday wear.",
+      "photos": [
+        {
+          "file": "adae2547a60c.jpg",
+          "color": ""
+        },
+        {
+          "file": "441161d0fc1d.jpg",
+          "color": ""
+        },
+        {
+          "file": "5265cfea9d03.jpg",
+          "color": ""
+        }
+      ],
+      "soldOut": false,
+      "visible": true,
+      "createdAt": "2026-11-29T15:45:49.400Z",
+      "updatedAt": "2026-11-29T15:46:39.326Z"
+    },
+    {
       "id": "7081b116",
       "name": "Hoodie",
       "category": "Hoodie",
