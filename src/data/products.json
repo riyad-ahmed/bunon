@@ -7,6 +7,34 @@
   ],
   "products": [
     {
+      "id": "7081b116",
+      "name": "Hoodie",
+      "category": "Hoodie",
+      "price": 690,
+      "colors": [
+        "Maroon"
+      ],
+      "sizes": [
+        "M",
+        "XL"
+      ],
+      "description": "A clean maroon hoodie featuring a minimal one-side brush design. Simple, modern, and effortlessly stylish for everyday wear.",
+      "photos": [
+        {
+          "file": "e38c3868fa6d.jpg",
+          "color": ""
+        },
+        {
+          "file": "60375e4b67de.jpg",
+          "color": ""
+        }
+      ],
+      "soldOut": false,
+      "visible": true,
+      "createdAt": "2026-11-29T15:44:32.002Z",
+      "updatedAt": "2026-11-29T15:45:31.166Z"
+    },
+    {
       "id": "2cb6a14f",
       "name": "Hoodie",
       "category": "Hoodie",
