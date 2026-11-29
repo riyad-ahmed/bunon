@@ -8,7 +8,7 @@
   "products": [
     {
       "id": "d4e5c7a3",
-      "name": "",
+      "name": "Hoodie",
       "category": "Hoodie",
       "price": 690,
       "colors": [
@@ -36,7 +36,7 @@
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-29T15:45:49.400Z",
-      "updatedAt": "2026-11-29T15:46:39.326Z"
+      "updatedAt": "2026-11-29T15:48:23.129Z"
     },
     {
       "id": "7081b116",
