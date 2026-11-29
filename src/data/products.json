@@ -11,9 +11,15 @@
       "name": "Hoodie",
       "category": "Hoodie",
       "price": 690,
-      "colors": [],
-      "sizes": [],
-      "description": "",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "A clean white sweatshirt featuring a minimal one-side brush design. Simple, modern, and effortlessly stylish for everyday wear.",
       "photos": [
         {
           "file": "c32f0cb31553.jpg",
@@ -31,7 +37,7 @@
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-29T15:41:34.737Z",
-      "updatedAt": "2026-11-29T15:42:22.857Z"
+      "updatedAt": "2026-11-29T15:44:13.065Z"
     },
     {
       "id": "hoodie",
