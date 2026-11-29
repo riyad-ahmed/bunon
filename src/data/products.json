@@ -10,7 +10,7 @@
       "id": "hoodie",
       "name": "Swipe Shirt",
       "category": "Sweatshirt",
-      "price": 550,
+      "price": 590,
       "colors": [
         "Black"
       ],
@@ -27,7 +27,7 @@
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-26T15:31:00.000Z",
-      "updatedAt": "2026-11-29T15:27:07.963Z"
+      "updatedAt": "2026-11-29T15:27:37.460Z"
     },
     {
       "id": "sweatshirt",
