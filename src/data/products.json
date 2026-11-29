@@ -7,6 +7,33 @@
   ],
   "products": [
     {
+      "id": "2cb6a14f",
+      "name": "Hoodie",
+      "category": "Hoodie",
+      "price": 690,
+      "colors": [],
+      "sizes": [],
+      "description": "",
+      "photos": [
+        {
+          "file": "c32f0cb31553.jpg",
+          "color": ""
+        },
+        {
+          "file": "2725eeaab860.jpg",
+          "color": ""
+        },
+        {
+          "file": "0ddd4026bac5.jpg",
+          "color": ""
+        }
+      ],
+      "soldOut": false,
+      "visible": true,
+      "createdAt": "2026-11-29T15:41:34.737Z",
+      "updatedAt": "2026-11-29T15:42:22.857Z"
+    },
+    {
       "id": "hoodie",
       "name": "Swipe Shirt",
       "category": "Sweatshirt",
