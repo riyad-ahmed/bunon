@@ -8,7 +8,7 @@
   "products": [
     {
       "id": "hoodie",
-      "name": "Hoodie",
+      "name": "",
       "category": "Hoodie",
       "price": 550,
       "colors": [
@@ -20,14 +20,14 @@
       "description": "",
       "photos": [
         {
-          "file": "df6850068205.jpg",
+          "file": "903dbb5e1fa8.jpg",
           "color": ""
         }
       ],
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-26T15:31:00.000Z",
-      "updatedAt": "2026-11-26T15:31:00.000Z"
+      "updatedAt": "2026-11-29T15:26:22.451Z"
     },
     {
       "id": "sweatshirt",
