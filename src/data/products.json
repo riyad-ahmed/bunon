@@ -40,9 +40,9 @@
     },
     {
       "id": "sweatshirt",
-      "name": "Sweatshirt",
+      "name": "Swipe Shirt",
       "category": "Sweatshirt",
-      "price": 490,
+      "price": 590,
       "colors": [
         "Black"
       ],
@@ -61,7 +61,7 @@
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-26T15:30:00.000Z",
-      "updatedAt": "2026-11-26T15:30:00.000Z"
+      "updatedAt": "2026-11-29T15:38:59.207Z"
     }
   ]
 }
