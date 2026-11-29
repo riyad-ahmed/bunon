@@ -12,7 +12,7 @@
       "category": "Sweatshirt",
       "price": 590,
       "colors": [
-        "Black"
+        "White"
       ],
       "sizes": [
         "L"
@@ -27,7 +27,7 @@
       "soldOut": false,
       "visible": true,
       "createdAt": "2026-11-26T15:31:00.000Z",
-      "updatedAt": "2026-11-29T15:27:37.460Z"
+      "updatedAt": "2026-11-29T15:28:07.501Z"
     },
     {
       "id": "sweatshirt",
