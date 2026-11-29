@@ -22,12 +22,20 @@
         {
           "file": "903dbb5e1fa8.jpg",
           "color": ""
+        },
+        {
+          "file": "741de97eba49.jpg",
+          "color": ""
+        },
+        {
+          "file": "d18906235a00.jpg",
+          "color": ""
         }
       ],
       "soldOut": true,
       "visible": true,
       "createdAt": "2026-11-26T15:31:00.000Z",
-      "updatedAt": "2026-11-29T15:29:04.348Z"
+      "updatedAt": "2026-11-29T15:29:55.065Z"
     },
     {
       "id": "sweatshirt",
