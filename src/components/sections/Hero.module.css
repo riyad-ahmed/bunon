@@ -29,7 +29,7 @@
   mask-image: radial-gradient(ellipse 55% 55% at 72% 40%, #000 0%, transparent 72%);
 }
 
-/* Phones and tablets: the hoop sits above the words. Wider: beside them. */
+/* Phones and tablets: the bag scene sits above the words. Wider: beside them. */
 .inner {
   display: grid;
   align-items: center;
@@ -40,7 +40,7 @@
 
 .art {
   order: -1;
-  width: min(54vw, 250px);
+  width: min(100%, 400px);
   justify-self: center;
 }
 

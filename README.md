@@ -95,7 +95,7 @@ BUNON/
 │   │   └── products/              Placeholder + product photos (photos/, from the dashboard)
 │   ├── components/
 │   │   ├── layout/                Header, MobileMenu, Footer
-│   │   ├── sections/              Hero (+ HeroArt, the embroidery hoop), About, Products, Contact
+│   │   ├── sections/              Hero (+ HeroScene, the shopping-bag animation), About, Products, Contact
 │   │   ├── products/              ProductCard, ProductFilter, ProductQuickView
 │   │   ├── contact/               ContactForm, ContactDetails
 │   │   └── ui/                    Button, Dialog, Reveal, Logo, Stitch, …
@@ -105,7 +105,7 @@ BUNON/
 │   ├── data/                      products.json (from the dashboard) + products.js
 │   ├── features/commerce/         Online shop — bag, checkout, payment providers (off)
 │   ├── hooks/                     Scroll, reveal and menu behaviour
-│   ├── lib/                       Small helpers (prices, images, storage, scrolling, stitching)
+│   ├── lib/                       Small helpers (prices, images, storage, scrolling)
 │   ├── services/enquiry.js        Contact-form validation and delivery
 │   └── styles/                    tokens.css (design tokens) · global.css
 ├── index.html                     Page shell: title, description, link-preview tags
@@ -167,14 +167,18 @@ Preview it locally with `npm run dev:shop`. To open the shop:
 
 ## Notes for developers
 
-- Logic modules that have tests (`lib/catalog.js`, `lib/presets.js`, `lib/format.js`, `lib/stitching.js`,
+- Logic modules that have tests (`lib/catalog.js`, `lib/presets.js`, `lib/format.js`,
   `services/enquiry.js`, `features/commerce/cart|checkout`, `scripts/admin/`) use relative imports with `.js` extensions, so plain
   Node can run them in `npm test`. Components use the `@/` alias for `src/`.
 - `vite.config.js` sets `root` to the project folder's real path. On Windows a terminal
   can open in `h:\BUNON` while packages resolve to `H:\BUNON`; without this, Vite 8
   bundles React twice and the built page stays blank.
-- The hero's embroidery hoop (`sections/HeroArt.jsx`) is an inline SVG. A needle sews
-  the lotus once, only while it is on screen, then stops; reduced-motion visitors see
-  it finished. The running-stitch maths is in `lib/stitching.js`.
+- The hero's shopping-bag scene (`sections/HeroScene.jsx`): once the pictures have
+  loaded, the pieces burst out of the bag and scatter, then sway. Scrolling (and, on a
+  computer, the mouse) drifts them through CSS variables set from a throttled listener;
+  there is no animation loop. Reduced-motion visitors see them already in place.
+  The pictures are in `src/assets/hero/` (stand-in drawings until flat-lay photos of
+  real pieces replace them); which ones, and where each lands, is `PIECES` in the
+  component.
 - Fonts (Cormorant Garamond, Manrope) are bundled from `@fontsource` — no requests to
   Google at runtime.

@@ -1,0 +1,227 @@
+/*
+ * Every length is in cqw (1% of the scene's width), so the whole scene scales
+ * together. --p (scroll, 0–1) and --mx / --my (mouse, -1 to 1) are set by
+ * HeroScene.jsx; --start is when the burst begins.
+ */
+.scene {
+  --start: 0ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 92;
+  container-type: inline-size;
+}
+
+/* ------------------------------------------------------------------ the bag */
+.bag {
+  position: absolute;
+  left: 29.5cqw;
+  top: 37.1cqw;
+  width: 40cqw;
+  height: 53.33cqw;
+  overflow: visible;
+  transform: translateY(calc(var(--p, 0) * 6cqw));
+  transition: transform 0.9s var(--ease-out);
+}
+
+.bagBack { z-index: 1; }
+.bagFront { z-index: 4; }
+
+.bagBack,
+.bagFront,
+.floor {
+  animation:
+    bag-in 0.95s var(--ease-out) 0.1s both,
+    bag-kick 0.6s ease-out calc(var(--start) + 0.1s) both paused;
+}
+
+[data-ready] .bagBack,
+[data-ready] .bagFront,
+[data-ready] .floor {
+  animation-play-state: running;
+}
+
+.floor {
+  position: absolute;
+  left: 24cqw;
+  top: 86.5cqw;
+  width: 52cqw;
+  height: 6cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35) 55%, transparent);
+  filter: blur(1.2cqw);
+}
+
+.rope {
+  fill: none;
+  stroke: #1c1c1e;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* Twisted cord: short light dashes across the rope */
+.ropeTwist {
+  fill: none;
+  stroke: #46464a;
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-dasharray: 1.4 3.2;
+}
+
+.handleFront,
+.handleBack {
+  transform-box: view-box;
+  animation: handle-swing 1.6s ease-out calc(var(--start) + 0.15s) both paused;
+}
+
+.handleFront { transform-origin: 138px 136px; }
+.handleBack { transform-origin: 173px 103px; animation-duration: 1.9s; }
+
+[data-ready] .handleFront,
+[data-ready] .handleBack {
+  animation-play-state: running;
+}
+
+.tagline {
+  fill: #c9ad74;
+  fill-opacity: 0.75;
+  font-family: var(--font-body);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2.6px;
+}
+
+/* A glint of light runs across the gold foil once the bag has landed */
+.shine {
+  transform: translateX(0);
+  animation: shine 1.4s ease-in-out 1.1s both;
+}
+
+/* ------------------------------------------------------------------ the pieces */
+.slot {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x) * 1cqw);
+  top: calc(var(--y) * 1cqw);
+  width: calc(var(--w) * 1cqw);
+  transform:
+    translate(-50%, -50%)
+    translate3d(
+      calc((var(--p, 0) * var(--dx) + var(--mx, 0) * var(--depth)) * 1cqw),
+      calc((var(--p, 0) * var(--dy) + var(--my, 0) * var(--depth) * 0.8) * 1cqw),
+      0
+    )
+    rotate(calc(var(--p, 0) * var(--dr) * 1deg));
+  transition: transform 1s var(--ease-out);
+}
+
+/* Inside the bag the pieces sit behind its front; once out, in front of it */
+[data-ready] .slot {
+  animation: come-forward 1.5s linear calc(var(--start) + var(--i) * 140ms) both;
+}
+
+.fly {
+  opacity: 0;
+  transform: rotate(calc(var(--r) * 1deg));
+}
+
+[data-ready] .fly {
+  animation: burst 1.5s calc(var(--start) + var(--i) * 140ms) both;
+}
+
+[data-ready] .sway {
+  animation: sway calc(5s + var(--i) * 0.7s) ease-in-out calc(var(--start) + 1.6s + var(--i) * 0.3s) infinite alternate;
+}
+
+.sway img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 2.4cqw 2.2cqw rgba(0, 0, 0, 0.55));
+}
+
+/* ------------------------------------------------------------------ keyframes */
+@keyframes bag-in {
+  from { opacity: 0; translate: 0 14cqw; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* The bag gives a little as the pieces leave it */
+@keyframes bag-kick {
+  0% { scale: 1 1; }
+  25% { scale: 1.015 0.975; translate: 0 0.6cqw; }
+  60% { scale: 0.995 1.01; translate: 0 -0.2cqw; }
+  100% { scale: 1 1; translate: 0 0; }
+}
+
+@keyframes handle-swing {
+  0% { rotate: 0deg; }
+  20% { rotate: -7deg; }
+  45% { rotate: 4deg; }
+  70% { rotate: -1.5deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes shine {
+  from { transform: translateX(0); }
+  to { transform: translateX(170px); }
+}
+
+@keyframes come-forward {
+  0%, 30% { z-index: 2; }
+  31%, 100% { z-index: 5; }
+}
+
+/*
+ * Up out of the bag (squeezed through the opening), then out to its place
+ * along a curve, overshooting a touch before it settles.
+ */
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--fx) * 1cqw), calc((var(--fy) + 12) * 1cqw)) rotate(calc(var(--r) * -0.3deg)) scale(0.46, 0.5);
+    animation-timing-function: cubic-bezier(0.3, 0.9, 0.45, 1);
+  }
+  6% { opacity: 1; }
+  30% {
+    opacity: 1;
+    transform: translate(calc(var(--fx) * 1cqw), calc((var(--fy) - 18) * 1cqw)) rotate(calc(var(--r) * 0.25deg)) scale(0.6, 0.7);
+    animation-timing-function: cubic-bezier(0.25, 0.75, 0.4, 1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(calc(var(--fx) * -0.05cqw), calc(var(--fy) * -0.04cqw - 1.6cqw)) rotate(calc(var(--r) * 1.12deg)) scale(1.025);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(calc(var(--r) * 1deg)) scale(1);
+  }
+}
+
+/* Hanging in the air, moved by a faint breeze */
+@keyframes sway {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-1.3cqw) rotate(calc(var(--i) * 0.4deg - 0.8deg)); }
+}
+
+/* ------------------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bagBack,
+  .bagFront,
+  .floor,
+  .handleFront,
+  .handleBack,
+  .shine,
+  [data-ready] .slot,
+  [data-ready] .fly,
+  [data-ready] .sway {
+    animation: none;
+  }
+
+  .slot { z-index: 5; transform: translate(-50%, -50%); transition: none; }
+  .fly { opacity: 1; }
+  .bag { transform: none; transition: none; }
+}

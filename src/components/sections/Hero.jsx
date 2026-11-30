@@ -2,7 +2,7 @@ import Button from '@/components/ui/Button'
 import RichText from '@/components/ui/RichText'
 import { hero } from '@/content/copy'
 import { cx } from '@/lib/cx'
-import HeroArt from './HeroArt'
+import HeroScene from './HeroScene'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -39,7 +39,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <HeroArt className={cx(styles.art, styles.fade)} style={{ '--d': 2 }} />
+        <HeroScene className={styles.art} />
       </div>
 
       <div className={cx('container', styles.foot, styles.fade)} style={{ '--d': 6 }} aria-hidden="true">
