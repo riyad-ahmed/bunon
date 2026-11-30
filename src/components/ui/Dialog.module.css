@@ -33,6 +33,9 @@
   .modal[data-closing] > * { animation-name: sheet-out; }
 }
 
+/* Popup: a small panel that stays centred on every screen */
+.popup { width: min(460px, calc(100% - 2 * var(--gutter))); }
+
 /* Drawer: full-height panel from the right */
 .drawer {
   width: min(440px, 100%);

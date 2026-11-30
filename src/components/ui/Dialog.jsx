@@ -12,6 +12,7 @@ const CLOSE_ANIMATION_MS = 320
  * focus returns to where it was. Opens and closes with an animation.
  *
  *  variant:  'modal'  — centred panel (a bottom sheet on phones)
+ *            'popup'  — small centred panel, also on phones
  *            'drawer' — full-height panel from the right
  *  onClosed: called after the closing animation has finished
  */

@@ -1,0 +1,124 @@
+.panel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(40px, 7vw, 56px) clamp(24px, 6vw, 48px) clamp(36px, 6vw, 48px);
+  overflow: hidden;
+  border: 1px solid rgba(200, 180, 140, 0.28);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(200, 180, 140, 0.1), transparent 60%),
+    var(--bg-raised);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* A gold circle and tick, sewn in running stitch */
+.mark {
+  width: 76px;
+  height: 76px;
+  overflow: visible;
+  color: var(--accent);
+  filter: drop-shadow(0 0 14px rgba(200, 180, 140, 0.25));
+}
+
+.stitch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4.6 3.6;
+}
+
+.sewCircle,
+.sewTick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+.sewCircle { animation: sew 1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards; }
+.sewTick { animation: sew 0.5s cubic-bezier(0.4, 0, 0.2, 1) 1.15s forwards; }
+
+.eyebrow {
+  margin-top: 22px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.text {
+  max-width: 26rem;
+  margin-top: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.email {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.sign {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.action { margin-top: 28px; }
+
+/* Gold running stitch along the bottom edge, running out over the countdown */
+.timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 12px);
+  opacity: 0.8;
+  transform-origin: left;
+  animation: run-out var(--auto-close) linear both;
+}
+
+.panel[data-paused] .timer { animation-play-state: paused; }
+
+@keyframes sew {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes run-out {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer { display: none; }
+}

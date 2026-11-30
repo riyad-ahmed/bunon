@@ -53,6 +53,17 @@ export const contactIntro = {
   comingSoon: 'Our contact details are on their way — please check back soon.',
 }
 
+// The popup after the contact form has sent a message
+export const thankYou = {
+  eyebrow: 'Message sent',
+  title: 'Thank *you*, {name}.',
+  titleNoName: 'Thank *you*.',
+  text: 'Your message is on its way to us. We’ll get back to you at {email} soon.',
+  textNoEmail: 'Your message is on its way to us. We’ll get back to you soon.',
+  sign: '— Team BUNON',
+  action: 'Continue browsing',
+}
+
 export const footer = {
   tagline: 'Art in every stitch — 100% hand-embroidered clothing.',
 }

@@ -6,6 +6,7 @@ import { cx } from '@/lib/cx'
 import { prefersReducedMotion } from '@/lib/scroll'
 import { buildMailtoHref, sendEnquiry, validateEnquiry } from '@/services/enquiry'
 import styles from './ContactForm.module.css'
+import ThankYouDialog from './ThankYouDialog'
 
 const FIELDS = [
   { name: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
@@ -20,8 +21,12 @@ export default function ContactForm() {
   const { update, clearTopic, reset } = useEnquiryActions()
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState({ state: 'idle', message: '' })
+  // Who we just heard from, for the thank-you popup (kept until it has closed)
+  const [thanks, setThanks] = useState(null)
+  const [thanksOpen, setThanksOpen] = useState(false)
   const formRef = useRef(null)
   const honeypotRef = useRef(null)
+  const submitRef = useRef(null)
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -67,6 +72,8 @@ export default function ContactForm() {
           message: `Opening your email app… If nothing happens, email us at ${site.contact.email}.`,
         })
       } else {
+        setThanks({ name: draft.name, email: draft.email.trim() })
+        setThanksOpen(true)
         reset()
         setStatus({ state: 'success', message: SENT })
       }
@@ -134,7 +141,7 @@ export default function ContactForm() {
         <input ref={honeypotRef} id="contact-website" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <Button type="submit" className={styles.submit} disabled={status.state === 'sending'}>
+      <Button ref={submitRef} type="submit" className={styles.submit} disabled={status.state === 'sending'}>
         {status.state === 'sending' ? 'Sending…' : 'Send message'}
       </Button>
 
@@ -147,6 +154,18 @@ export default function ContactForm() {
           </>
         )}
       </output>
+
+      <ThankYouDialog
+        open={thanksOpen}
+        name={thanks?.name}
+        email={thanks?.email}
+        onClose={() => setThanksOpen(false)}
+        onClosed={() => {
+          setThanks(null)
+          // The button was disabled while sending, which dropped focus; bring it back
+          submitRef.current?.focus({ preventScroll: true })
+        }}
+      />
     </form>
   )
 }
