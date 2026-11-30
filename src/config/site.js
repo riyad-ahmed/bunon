@@ -20,11 +20,12 @@ export const site = {
 
   /**
    * Contact form delivery. GitHub Pages can't send email by itself:
-   *  - endpoint '' (default) → "Send" opens the visitor's own email app with
-   *    the message ready, addressed to contact.email above.
    *  - endpoint = a free Formspree form (https://formspree.io), for example
-   *    'https://formspree.io/f/abcdwxyz' → messages arrive in your inbox and
-   *    the visitor never leaves the page.
+   *    'https://formspree.io/f/abcdwxyz' → messages arrive in the Formspree
+   *    account's inbox (50 a month on the free plan) and the visitor never
+   *    leaves the page. Reply to the email to answer the visitor.
+   *  - endpoint '' → "Send" opens the visitor's own email app with the
+   *    message ready, addressed to contact.email above.
    */
   contactForm: {
     endpoint: '',

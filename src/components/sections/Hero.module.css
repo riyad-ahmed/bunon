@@ -29,6 +29,30 @@
   mask-image: radial-gradient(ellipse 55% 55% at 72% 40%, #000 0%, transparent 72%);
 }
 
+/* Phones and tablets: the hoop sits above the words. Wider: beside them. */
+.inner {
+  display: grid;
+  align-items: center;
+  gap: 28px 48px;
+}
+
+.copy { min-width: 0; }
+
+.art {
+  order: -1;
+  width: min(54vw, 250px);
+  justify-self: center;
+}
+
+@media (max-width: 899px) {
+  .hero { padding-top: calc(var(--header-h) + 28px); }
+}
+
+@media (min-width: 900px) {
+  .inner { grid-template-columns: minmax(0, 1fr) clamp(320px, 37vw, 540px); }
+  .art { order: 0; width: 100%; }
+}
+
 .title {
   margin-top: 28px;
   font-family: var(--font-display);

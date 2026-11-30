@@ -49,7 +49,8 @@ test('posts JSON to the form endpoint when one is set', async () => {
   assert.equal(calls[0].url, 'https://formspree.io/f/test')
   const body = JSON.parse(calls[0].options.body)
   assert.equal(body.email, 'ayesha@example.com')
-  assert.equal(body._subject, 'Website enquiry: Linen Scarf')
+  assert.equal(body.subject, 'Website — Enquiry: Linen Scarf — Ayesha')
+  assert.equal(body.topic, 'Linen Scarf')
 })
 
 test('reports form service errors and missing configuration', async () => {

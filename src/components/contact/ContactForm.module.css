@@ -123,6 +123,13 @@
 .status[data-state="error"] { color: var(--error); }
 .status[data-state="success"] { color: var(--success); }
 
+.status a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
 @media (hover: hover) {
   .topicClear:hover {
     background: var(--surface-2);

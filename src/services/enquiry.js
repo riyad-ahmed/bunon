@@ -28,17 +28,24 @@ export function validateEnquiry({ name = '', email = '', message = '' }) {
   return errors
 }
 
+/** The email subject line, e.g. "Enquiry: Journey Hoodie — Ayesha". */
+export function enquirySubject(enquiry) {
+  const name = enquiry.name.trim()
+  return enquiry.topic ? `Enquiry: ${enquiry.topic} — ${name}` : `Enquiry from ${name}`
+}
+
 /** A mailto: link that opens the visitor's email app with the enquiry written. */
 export function buildMailtoHref(enquiry, to) {
   const name = enquiry.name.trim()
-  const subject = enquiry.topic ? `Enquiry: ${enquiry.topic} — ${name}` : `Enquiry from ${name}`
+  const subject = enquirySubject(enquiry)
   const body = `${enquiry.message.trim()}\n\n— ${name}\n${enquiry.email.trim()}`
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 /**
  * Delivers an enquiry using the method set in config/site.js.
- * Resolves to { method: 'form' } when sent through the form service, or
+ * Resolves to { method: 'form' } when sent through the form service (Formspree
+ * emails it to BUNON, with the visitor's address as reply-to), or
  * { method: 'email', href } when the visitor's email app should be opened.
  */
 export async function sendEnquiry(enquiry, settings = site, request = globalThis.fetch) {
@@ -53,7 +60,7 @@ export async function sendEnquiry(enquiry, settings = site, request = globalThis
         email: enquiry.email.trim(),
         message: enquiry.message.trim(),
         topic: enquiry.topic || undefined,
-        _subject: enquiry.topic ? `Website enquiry: ${enquiry.topic}` : 'Website enquiry',
+        subject: `Website — ${enquirySubject(enquiry)}`,
       }),
     })
     if (!response.ok) throw new Error(`Form service responded with ${response.status}`)

@@ -95,7 +95,7 @@ BUNON/
 │   │   └── products/              Placeholder + product photos (photos/, from the dashboard)
 │   ├── components/
 │   │   ├── layout/                Header, MobileMenu, Footer
-│   │   ├── sections/              Hero, About, Products, Contact
+│   │   ├── sections/              Hero (+ HeroArt, the embroidery hoop), About, Products, Contact
 │   │   ├── products/              ProductCard, ProductFilter, ProductQuickView
 │   │   ├── contact/               ContactForm, ContactDetails
 │   │   └── ui/                    Button, Dialog, Reveal, Logo, Stitch, …
@@ -105,7 +105,7 @@ BUNON/
 │   ├── data/                      products.json (from the dashboard) + products.js
 │   ├── features/commerce/         Online shop — bag, checkout, payment providers (off)
 │   ├── hooks/                     Scroll, reveal and menu behaviour
-│   ├── lib/                       Small helpers (prices, images, storage, scrolling)
+│   ├── lib/                       Small helpers (prices, images, storage, scrolling, stitching)
 │   ├── services/enquiry.js        Contact-form validation and delivery
 │   └── styles/                    tokens.css (design tokens) · global.css
 ├── index.html                     Page shell: title, description, link-preview tags
@@ -129,10 +129,19 @@ the address — update them if it changes. The preview image is `public/og-image
 
 ## Contact form
 
-GitHub Pages can't send email by itself. By default, **Send** opens the visitor's email
-app with their message written and addressed to `contact.email`. To receive messages
-without the visitor leaving the page, create a free form at [Formspree](https://formspree.io)
-and paste its endpoint into `contactForm.endpoint` in `src/config/site.js`.
+GitHub Pages can't send email by itself, so the form sends through
+[Formspree](https://formspree.io) (free plan: 50 messages a month). Each message arrives
+in the inbox of the Formspree account, with the visitor's address as reply-to, so
+**Reply** answers the visitor directly.
+
+1. Sign up at formspree.io with the business email and verify it.
+2. Create a new form and copy its endpoint, `https://formspree.io/f/xxxxxxxx`.
+3. Paste it into `contactForm.endpoint` in `src/config/site.js` and push.
+
+Until an endpoint is set, **Send** opens the visitor's own email app with the message
+written and addressed to `contact.email`. If Formspree refuses a message (for example
+once the month's 50 are used), the form keeps the message and offers that same email
+link.
 
 ## Online shop (switched off)
 
@@ -158,11 +167,14 @@ Preview it locally with `npm run dev:shop`. To open the shop:
 
 ## Notes for developers
 
-- Logic modules that have tests (`lib/catalog.js`, `lib/presets.js`, `lib/format.js`,
+- Logic modules that have tests (`lib/catalog.js`, `lib/presets.js`, `lib/format.js`, `lib/stitching.js`,
   `services/enquiry.js`, `features/commerce/cart|checkout`, `scripts/admin/`) use relative imports with `.js` extensions, so plain
   Node can run them in `npm test`. Components use the `@/` alias for `src/`.
 - `vite.config.js` sets `root` to the project folder's real path. On Windows a terminal
   can open in `h:\BUNON` while packages resolve to `H:\BUNON`; without this, Vite 8
   bundles React twice and the built page stays blank.
+- The hero's embroidery hoop (`sections/HeroArt.jsx`) is an inline SVG. A needle sews
+  the lotus once, only while it is on screen, then stops; reduced-motion visitors see
+  it finished. The running-stitch maths is in `lib/stitching.js`.
 - Fonts (Cormorant Garamond, Manrope) are bundled from `@fontsource` — no requests to
   Google at runtime.

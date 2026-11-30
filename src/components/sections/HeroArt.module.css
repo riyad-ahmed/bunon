@@ -1,0 +1,105 @@
+.art {
+  --thread-gold: var(--accent);
+  --thread-cream: #e7dfcc;
+
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: float 9s var(--ease-in-out) infinite alternate;
+}
+
+.border {
+  fill: none;
+  stroke: var(--thread-cream);
+  stroke-opacity: 0.32;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 4.6;
+}
+
+.guides path {
+  fill: none;
+  stroke: none;
+}
+
+.line { color: var(--thread-gold); }
+.line[data-tone="cream"] { color: var(--thread-cream); }
+
+.sewn,
+.sewnShadow,
+.sewnSheen {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.sewn {
+  stroke: currentColor;
+  stroke-width: 2.7;
+}
+
+/* Raised thread: a soft shadow below, a thin shine on top */
+.sewnShadow {
+  stroke: #000;
+  stroke-opacity: 0.5;
+  stroke-width: 2.9;
+  transform: translate(0.7px, 1.1px);
+}
+
+.sewnSheen {
+  stroke: #fff;
+  stroke-opacity: 0.32;
+  stroke-width: 0.8;
+  transform: translate(-0.4px, -0.6px);
+}
+
+/* French knots pop in one by one once the motif is sewn */
+.knot {
+  fill: var(--thread-gold);
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.knotShine { fill: #fff; fill-opacity: 0.45; }
+
+.knotted .knot {
+  animation: knot 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+
+.thread {
+  fill: none;
+  stroke: var(--thread-gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-opacity: 0.9;
+}
+
+.thread[data-tone="cream"] { stroke: var(--thread-cream); }
+
+.needleShadow {
+  fill: #000;
+  opacity: 0.5;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+@keyframes knot {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg { animation: none; }
+  .knot { transform: none; }
+}

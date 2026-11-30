@@ -4,7 +4,7 @@ import { site } from '@/config/site'
 import { useEnquiryActions, useEnquiryDraft } from '@/context/enquiry/useEnquiry'
 import { cx } from '@/lib/cx'
 import { prefersReducedMotion } from '@/lib/scroll'
-import { sendEnquiry, validateEnquiry } from '@/services/enquiry'
+import { buildMailtoHref, sendEnquiry, validateEnquiry } from '@/services/enquiry'
 import styles from './ContactForm.module.css'
 
 const FIELDS = [
@@ -71,11 +71,14 @@ export default function ContactForm() {
         setStatus({ state: 'success', message: SENT })
       }
     } catch {
+      // Keep the draft, and offer the visitor's email app with it already written
+      const to = site.contact.email
       setStatus({
         state: 'error',
-        message: site.contact.email
-          ? `Sorry, that didn’t go through. Please email us at ${site.contact.email}.`
+        message: to
+          ? 'Sorry, that didn’t go through.'
           : 'Sorry, that didn’t go through. Please try again later.',
+        fallback: to ? { href: buildMailtoHref(draft, to), label: `Send it by email to ${to}` } : null,
       })
     }
   }
@@ -137,6 +140,12 @@ export default function ContactForm() {
 
       <output id="form-status" className={styles.status} data-state={status.state} aria-live="polite">
         {status.message}
+        {status.fallback && (
+          <>
+            {' '}
+            <a href={status.fallback.href}>{status.fallback.label}</a>
+          </>
+        )}
       </output>
     </form>
   )
