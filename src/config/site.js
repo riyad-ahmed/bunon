@@ -28,7 +28,7 @@ export const site = {
    *    message ready, addressed to contact.email above.
    */
   contactForm: {
-    endpoint: '',
+    endpoint: 'https://formspree.io/f/xgakjnev', // BUNON website form (madebybunon@gmail.com)
   },
 
   currency: {
