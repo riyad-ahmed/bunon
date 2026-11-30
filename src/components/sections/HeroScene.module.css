@@ -16,10 +16,10 @@
 /* ------------------------------------------------------------------ the bag */
 .bag {
   position: absolute;
-  left: 29.5cqw;
-  top: 37.1cqw;
-  width: 40cqw;
-  height: 53.33cqw;
+  left: 24.3cqw;
+  top: 38.9cqw;
+  width: 54cqw;
+  height: 50.82cqw;
   overflow: visible;
   transform: translateY(calc(var(--p, 0) * 6cqw));
   transition: transform 0.9s var(--ease-out);
@@ -44,10 +44,10 @@
 
 .floor {
   position: absolute;
-  left: 24cqw;
-  top: 86.5cqw;
-  width: 52cqw;
-  height: 6cqw;
+  left: 19cqw;
+  top: 83.4cqw;
+  width: 64cqw;
+  height: 6.5cqw;
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35) 55%, transparent);
   filter: blur(1.2cqw);
@@ -56,7 +56,7 @@
 .rope {
   fill: none;
   stroke: #1c1c1e;
-  stroke-width: 5;
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
@@ -64,9 +64,9 @@
 .ropeTwist {
   fill: none;
   stroke: #46464a;
-  stroke-width: 4;
+  stroke-width: 5;
   stroke-linecap: butt;
-  stroke-dasharray: 1.4 3.2;
+  stroke-dasharray: 1.5 3.4;
 }
 
 .handleFront,
@@ -75,8 +75,8 @@
   animation: handle-swing 1.6s ease-out calc(var(--start) + 0.15s) both paused;
 }
 
-.handleFront { transform-origin: 138px 136px; }
-.handleBack { transform-origin: 173px 103px; animation-duration: 1.9s; }
+.handleFront { transform-origin: 144px 132px; }
+.handleBack { transform-origin: 180px 100px; animation-duration: 1.9s; }
 
 [data-ready] .handleFront,
 [data-ready] .handleBack {
@@ -87,9 +87,9 @@
   fill: #c9ad74;
   fill-opacity: 0.75;
   font-family: var(--font-body);
-  font-size: 7px;
+  font-size: 7.5px;
   font-weight: 500;
-  letter-spacing: 2.6px;
+  letter-spacing: 3.4px;
 }
 
 /* A glint of light runs across the gold foil once the bag has landed */
@@ -166,7 +166,7 @@
 
 @keyframes shine {
   from { transform: translateX(0); }
-  to { transform: translateX(170px); }
+  to { transform: translateX(220px); }
 }
 
 @keyframes come-forward {

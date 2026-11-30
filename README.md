@@ -177,8 +177,9 @@ Preview it locally with `npm run dev:shop`. To open the shop:
   loaded, the pieces burst out of the bag and scatter, then sway. Scrolling (and, on a
   computer, the mouse) drifts them through CSS variables set from a throttled listener;
   there is no animation loop. Reduced-motion visitors see them already in place.
-  The pictures are in `src/assets/hero/` (stand-in drawings until flat-lay photos of
-  real pieces replace them); which ones, and where each lands, is `PIECES` in the
-  component.
+  The pieces are transparent WebP cut-outs of real pieces in `src/assets/hero/`, made
+  from the original photos in `hero-photos/` (kept out of the repository): background
+  removed, cloth colour and light evened out, straightened; the embroidery itself is
+  not retouched. Which pieces, and where each lands, is `PIECES` in the component.
 - Fonts (Cormorant Garamond, Manrope) are bundled from `@fontsource` — no requests to
   Google at runtime.
